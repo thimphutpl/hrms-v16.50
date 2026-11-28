@@ -1,0 +1,499 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "creation": "2013-03-07 18:50:29",
+ "doctype": "DocType",
+ "document_type": "Document",
+ "engine": "InnoDB",
+ "field_order": [
+  "employee",
+  "employee_name",
+  "employee_grade",
+  "employment_type",
+  "column_break_nhoy",
+  "company",
+  "branch",
+  "cost_center",
+  "column_break1",
+  "is_active",
+  "from_date",
+  "to_date",
+  "currency",
+  "section_break_cprd",
+  "eligible_for_contract_allowance",
+  "contract_allowance_method",
+  "contract_allowance",
+  "conveyance_allowance_method",
+  "conveyance_allowance",
+  "eligible_for_corporate_allowance",
+  "payment_methodcorporate_allownace",
+  "value_corporate_allowance",
+  "payment_methodconveyance_allowance",
+  "value_conveyance_allowance",
+  "eligible_for_hra",
+  "payment_method_house_rent_allowance",
+  "value_house_rent_allowance",
+  "column_break_yjrq",
+  "eligible_for_fixed_allowance",
+  "fixed_allowance_method",
+  "fixed_allowance",
+  "eligible_for_cash_handling_allowance",
+  "payment_method_cash_handling_allowance",
+  "value_cha",
+  "column_break_mehf",
+  "eligible_for_communication_allowance",
+  "communication_allowance_method",
+  "communication_allowance",
+  "mvc_method",
+  "mvc",
+  "benefits_deductions_section",
+  "eligible_for_gis",
+  "eligible_for_pf",
+  "eligible_for_health_contribution",
+  "column_break_gpiw",
+  "eligible_for_sws",
+  "eligible_for_overtime_and_payment",
+  "column_break_frfr",
+  "eligible_for_leave_encashment",
+  "eligible_for_ltc",
+  "earnings_deductions_section",
+  "earnings",
+  "column_break_ifzc",
+  "deductions",
+  "net_pay_detail",
+  "total_earning",
+  "total_deduction",
+  "column_break2",
+  "net_pay"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "remember_last_selected_value": 1,
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "column_break1",
+   "fieldtype": "Column Break",
+   "width": "50%"
+  },
+  {
+   "allow_on_submit": 1,
+   "default": "Yes",
+   "fieldname": "is_active",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Is Active",
+   "oldfieldname": "is_active",
+   "oldfieldtype": "Select",
+   "options": "\nYes\nNo",
+   "reqd": 1
+  },
+  {
+   "fieldname": "earnings",
+   "fieldtype": "Table",
+   "label": "Earnings",
+   "options": "Salary Detail"
+  },
+  {
+   "fieldname": "deductions",
+   "fieldtype": "Table",
+   "label": "Deductions",
+   "options": "Salary Detail"
+  },
+  {
+   "fieldname": "net_pay_detail",
+   "fieldtype": "Section Break",
+   "options": "Simple"
+  },
+  {
+   "fieldname": "column_break2",
+   "fieldtype": "Column Break",
+   "width": "50%"
+  },
+  {
+   "fieldname": "total_earning",
+   "fieldtype": "Currency",
+   "label": "Total Earning",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_deduction",
+   "fieldtype": "Currency",
+   "label": "Total Deduction",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "net_pay",
+   "fieldtype": "Currency",
+   "label": "Net Pay",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Employee",
+   "options": "Employee",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "employee.employee_name",
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Employee Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_nhoy",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "employee.branch",
+   "fieldname": "branch",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Branch",
+   "options": "Branch",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "branch.cost_center",
+   "fieldname": "cost_center",
+   "fieldtype": "Link",
+   "label": "Cost Center",
+   "options": "Cost Center",
+   "read_only": 1
+  },
+  {
+   "fieldname": "earnings_deductions_section",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_ifzc",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_cprd",
+   "fieldtype": "Section Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "eligible_for_contract_allowance",
+   "fieldtype": "Check",
+   "label": " Eligible for Contract allowance"
+  },
+  {
+   "fieldname": "column_break_yjrq",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_mehf",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "eligible_for_communication_allowance",
+   "fieldtype": "Check",
+   "label": "Eligible for Communication Allowance"
+  },
+  {
+   "default": "Percent",
+   "depends_on": "eval:doc.eligible_for_contract_allowance",
+   "fieldname": "contract_allowance_method",
+   "fieldtype": "Select",
+   "label": "Payment Method(Contract Allownace)",
+   "options": "Percent\nLumpsum"
+  },
+  {
+   "depends_on": "eval:doc.eligible_for_contract_allowance",
+   "fieldname": "contract_allowance",
+   "fieldtype": "Float",
+   "label": "Value (Contract Allowance)"
+  },
+  {
+   "depends_on": "eval:doc.eligible_for_communication_allowance",
+   "fieldname": "communication_allowance_method",
+   "fieldtype": "Select",
+   "label": " Payment Method (Communication Allowance)",
+   "options": "Percent\nLumpsum"
+  },
+  {
+   "depends_on": "eval:doc.eligible_for_communication_allowance",
+   "fieldname": "communication_allowance",
+   "fieldtype": "Float",
+   "label": "Value (Communication Allowance)"
+  },
+  {
+   "fieldname": "benefits_deductions_section",
+   "fieldtype": "Section Break",
+   "label": "Other Benefits & Deductions"
+  },
+  {
+   "default": "0",
+   "fieldname": "eligible_for_gis",
+   "fieldtype": "Check",
+   "label": "Eligible for GIS"
+  },
+  {
+   "default": "0",
+   "fieldname": "eligible_for_pf",
+   "fieldtype": "Check",
+   "label": "Eligible for PF"
+  },
+  {
+   "default": "0",
+   "fieldname": "eligible_for_health_contribution",
+   "fieldtype": "Check",
+   "label": "Eligible for Health Contribution"
+  },
+  {
+   "fieldname": "column_break_gpiw",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "eligible_for_sws",
+   "fieldtype": "Check",
+   "label": "Eligible for SWS"
+  },
+  {
+   "default": "0",
+   "fieldname": "eligible_for_overtime_and_payment",
+   "fieldtype": "Check",
+   "label": "Eligible for Overtime and Payment"
+  },
+  {
+   "fieldname": "column_break_frfr",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "eligible_for_leave_encashment",
+   "fieldtype": "Check",
+   "label": "Eligible for Leave Encashment"
+  },
+  {
+   "default": "0",
+   "fieldname": "eligible_for_ltc",
+   "fieldtype": "Check",
+   "label": "Eligible for LTC"
+  },
+  {
+   "fetch_from": "employee.grade",
+   "fieldname": "employee_grade",
+   "fieldtype": "Link",
+   "label": "Employee Grade",
+   "options": "Employee Grade",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "employee.date_of_joining",
+   "fieldname": "from_date",
+   "fieldtype": "Date",
+   "label": "From Date",
+   "reqd": 1
+  },
+  {
+   "default": "Lumpsum",
+   "depends_on": "eval:doc.eligible_for_conveyance_allowance",
+   "fieldname": "conveyance_allowance_method",
+   "fieldtype": "Select",
+   "label": "Payment Method(Conveyance Allowance)",
+   "options": "Lumpsum\nPercent"
+  },
+  {
+   "depends_on": "eval:doc.eligible_for_conveyance_allowance",
+   "fieldname": "conveyance_allowance",
+   "fieldtype": "Float",
+   "label": "Value (Conveyance Allowance)"
+  },
+  {
+   "default": "0",
+   "fieldname": "eligible_for_fixed_allowance",
+   "fieldtype": "Check",
+   "label": " Eligible for Fixed Allowance"
+  },
+  {
+   "depends_on": "eval:doc.eligible_for_monthly_variable_compensation",
+   "fieldname": "mvc",
+   "fieldtype": "Float",
+   "label": "Value (MVC)"
+  },
+  {
+   "default": "Lumpsum",
+   "depends_on": "eval:doc.eligible_for_monthly_variable_compensation",
+   "fieldname": "mvc_method",
+   "fieldtype": "Select",
+   "label": "Payment Method (MVC)",
+   "options": "Lumpsum\nPercent"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:doc.employee && doc.is_active == \"No\"",
+   "fieldname": "to_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "To Date"
+  },
+  {
+   "fetch_from": "employee.employment_type",
+   "fieldname": "employment_type",
+   "fieldtype": "Link",
+   "label": "Employment Type",
+   "options": "Employment Type"
+  },
+  {
+   "default": "0",
+   "fieldname": "eligible_for_hra",
+   "fieldtype": "Check",
+   "label": "Eligible for House Rent Allowance"
+  },
+  {
+   "depends_on": "eval:doc.eligible_for_hra",
+   "fieldname": "payment_method_house_rent_allowance",
+   "fieldtype": "Select",
+   "label": " Payment Method (House Rent Allowance)",
+   "options": "Percent\nLumpsum"
+  },
+  {
+   "depends_on": "eval:doc.eligible_for_hra",
+   "fieldname": "value_house_rent_allowance",
+   "fieldtype": "Float",
+   "label": "Value (House Rent Allowance)"
+  },
+  {
+   "default": "Percent",
+   "depends_on": "eval:doc.eligible_for_fixed_allowance",
+   "fieldname": "fixed_allowance_method",
+   "fieldtype": "Select",
+   "label": "Payment Method (Fixed Allowance)",
+   "options": "Percent\nLumpsum"
+  },
+  {
+   "depends_on": "eval:doc.eligible_for_fixed_allowance",
+   "fieldname": "fixed_allowance",
+   "fieldtype": "Float",
+   "label": "Value (Fixed Allowance)"
+  },
+  {
+   "default": "0",
+   "fieldname": "eligible_for_cash_handling_allowance",
+   "fieldtype": "Check",
+   "label": "Eligible for Cash Handling Allowance"
+  },
+  {
+   "depends_on": "eval:doc.eligible_for_cash_handling_allowance==1",
+   "fieldname": "payment_method_cash_handling_allowance",
+   "fieldtype": "Select",
+   "label": "Payment method (Cash Handling Allowance)",
+   "options": "\nLumpsum\nPercent"
+  },
+  {
+   "depends_on": "eval:doc.eligible_for_cash_handling_allowance==1",
+   "fieldname": "value_cha",
+   "fieldtype": "Float",
+   "label": "Value (CHA)"
+  },
+  {
+   "default": "0",
+   "fieldname": "eligible_for_corporate_allowance",
+   "fieldtype": "Check",
+   "label": " Eligible for Corporate allowance"
+  },
+  {
+   "depends_on": "eval:doc.eligible_for_corporate_allowance",
+   "fieldname": "payment_methodcorporate_allownace",
+   "fieldtype": "Select",
+   "label": "Payment Method(Corporate Allownace)",
+   "options": "Percent\nLumpsum"
+  },
+  {
+   "depends_on": "eval:doc.eligible_for_corporate_allowance",
+   "fieldname": "value_corporate_allowance",
+   "fieldtype": "Float",
+   "label": "Value (Corporate Allowance)"
+  },
+  {
+   "depends_on": "eval:doc.eligible_for_conveyance_allowance",
+   "fieldname": "payment_methodconveyance_allowance",
+   "fieldtype": "Select",
+   "label": "Payment Method(Conveyance Allowance)",
+   "options": "Lumpsum\nPercent"
+  },
+  {
+   "depends_on": "eval:doc.eligible_for_conveyance_allowance",
+   "fieldname": "value_conveyance_allowance",
+   "fieldtype": "Float",
+   "label": "Value (Conveyance Allowance)"
+  }
+ ],
+ "icon": "fa fa-file-text",
+ "idx": 1,
+ "links": [],
+ "modified": "2026-11-24 12:10:06.031025",
+ "modified_by": "Administrator",
+ "module": "Payroll",
+ "name": "Salary Structure",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "import": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HR Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HR User",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "show_name_in_global_search": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
